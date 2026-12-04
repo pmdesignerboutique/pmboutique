@@ -350,9 +350,9 @@ body.preloading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--container);
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 32px;
 }
 
 .logo {
