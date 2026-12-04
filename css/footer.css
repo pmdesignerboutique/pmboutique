@@ -50,7 +50,8 @@
   transform: translateY(-2px);
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col h3 {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 700;

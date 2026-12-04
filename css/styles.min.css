@@ -1389,7 +1389,8 @@ body.preloading {
   color: var(--gold);
   font-size: 16px;
 }
-.landing-intro-value h4 {
+.landing-intro-value h4,
+.landing-intro-value h3 {
   font-size: 14px;
   font-weight: 600;
   color: var(--charcoal);
@@ -2277,7 +2278,8 @@ body.preloading {
   transform: translateY(-2px);
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col h3 {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 700;
