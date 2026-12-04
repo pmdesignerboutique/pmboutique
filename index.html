@@ -279,7 +279,7 @@
               <img src="images/about-fabric.jpg" alt="Premium fabrics for custom blouse stitching" loading="lazy">
             </div>
             <div class="landing-intro-year">
-              <span class="landing-intro-year-num">1+</span>
+              <span class="landing-intro-year-num" data-years-since="2025">2+</span>
               <span class="landing-intro-year-text">Years</span>
             </div>
           </div>
@@ -849,6 +849,7 @@
   <script src="js/scripts.min.js?v=20260717"></script>
   <script src="js/body-integrations.js"></script>
   <script src="js/footer-integrations.js"></script>
+  <script src="js/experience.js?v=1"></script>
   <script>
     !function(){var s=document.getElementById('heroSlider'),d=document.getElementById('heroDots'),p=s.querySelectorAll('.hero-slide'),c=0,n=p.length;if(n>1){for(var i=0;i<n;i++){var dot=document.createElement('span');dot.className='dot'+(i===0?' active':'');dot.dataset.index=i;dot.addEventListener('click',function(){go(parseInt(this.dataset.index))});d.appendChild(dot)}function go(i){p[c].classList.remove('active');d.children[c].classList.remove('active');c=i;p[c].classList.add('active');d.children[c].classList.add('active')}setInterval(function(){go((c+1)%n)},3e3)}var h=p[0].querySelector('img');h.complete?s.parentElement.classList.add('hero-ready'):h.addEventListener('load',function(){s.parentElement.classList.add('hero-ready')})}();
   </script>
