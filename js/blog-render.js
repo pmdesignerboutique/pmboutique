@@ -161,7 +161,7 @@
                 '</div>' +
               '</li>' +
               '<li><a href="' + attr(siteLink(base, 'gallery.html')) + '" class="nav-link">Gallery</a></li>' +
-              '<li><a href="' + attr(siteLink(base, 'blog/index.html')) + '" class="nav-link blog-active">Blog</a></li>' +
+              '<li><a href="' + attr(siteLink(base, 'blog/')) + '" class="nav-link blog-active">Blog</a></li>' +
             '</ul>' +
             '<a href="' + attr(siteLink(base, 'contact.html')) + '" class="nav-cta">Contact</a>' +
             '<button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">' +
@@ -185,7 +185,7 @@
                 '</div>' +
               '</li>' +
               '<li><a href="' + attr(siteLink(base, 'gallery.html')) + '" class="mobile-link">Gallery</a></li>' +
-              '<li><a href="' + attr(siteLink(base, 'blog/index.html')) + '" class="mobile-link">Blog</a></li>' +
+              '<li><a href="' + attr(siteLink(base, 'blog/')) + '" class="mobile-link">Blog</a></li>' +
               '<li><a href="' + attr(siteLink(base, 'contact.html')) + '" class="mobile-link">Contact</a></li>' +
             '</ul>' +
           '</div>' +
@@ -214,7 +214,7 @@
                 '<li><a href="' + attr(siteLink(base, 'index.html')) + '">Home</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'about.html')) + '">About Us</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'gallery.html')) + '">Gallery</a></li>' +
-                '<li><a href="' + attr(siteLink(base, 'blog/index.html')) + '">Blog</a></li>' +
+                '<li><a href="' + attr(siteLink(base, 'blog/')) + '">Blog</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'contact.html')) + '">Contact</a></li>' +
               '</ul>' +
             '</div>' +
@@ -445,7 +445,7 @@
         '<article class="blog-article">' +
           '<header class="blog-article-header">' +
             '<div class="container">' +
-              '<a class="blog-back" href="' + attr(siteLink(base, 'blog/index.html')) + '"><i class="fas fa-arrow-left"></i> All stories</a>' +
+              '<a class="blog-back" href="' + attr(siteLink(base, 'blog/')) + '"><i class="fas fa-arrow-left"></i> All stories</a>' +
               '<p class="blog-eyebrow">' + esc(post.category || 'Atelier Journal') + '</p>' +
               '<h1>' + esc(post.title) + '</h1>' +
               (post.excerpt ? '<p class="blog-article-deck">' + esc(post.excerpt) + '</p>' : '') +
