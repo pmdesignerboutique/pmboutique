@@ -1,4 +1,4 @@
-/* PM Designer Boutique — Blog page renderer.
+/* PM Designer Boutique - Blog page renderer.
    Shared by admin.html (to generate static pages) and public blog pages. */
 (function (root) {
   'use strict';
@@ -380,7 +380,7 @@
 
     return documentHtml({
       base: base,
-      title: 'Blog — PM Designer Boutique',
+      title: 'Blog | PM Designer Boutique',
       description: 'Blouse design inspiration, bridal styling notes and fashion stories from PM Designer Boutique.',
       canonical: SITE + '/blog/',
       image: list[0] && list[0].featuredImage
@@ -511,7 +511,7 @@
 
     return documentHtml({
       base: base,
-      title: post.seoTitle || post.title + ' — PM Designer Boutique',
+      title: post.seoTitle || post.title + ' | PM Designer Boutique',
       description: post.seoDescription || post.excerpt || '',
       canonical: canonical,
       ogType: 'article',

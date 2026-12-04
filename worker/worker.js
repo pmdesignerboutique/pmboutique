@@ -1,4 +1,4 @@
-/*  PM Designer Boutique — GitHub API Proxy Worker (Secured)
+/*  PM Designer Boutique - GitHub API Proxy Worker (Secured)
     Env vars:  GH_USER, GH_REPO, ALLOWED_ORIGINS
     Secrets:   GH_TOKEN, API_KEY */
 

@@ -1,10 +1,10 @@
 // ============================================
-// BODY INTEGRATIONS — CRM, Live Chat, etc.
+// BODY INTEGRATIONS - CRM, Live Chat, etc.
 // ============================================
 // Paste your codes BELOW this line:
 
 // --- Google Tag Manager (Body noscript) ---
-// Added directly in HTML — not needed here
+// Added directly in HTML - not needed here
 // (function(){
 //   var noscript = document.createElement('noscript');
 //   var iframe = document.createElement('iframe');

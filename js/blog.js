@@ -1,4 +1,4 @@
-/* PM Designer Boutique — public blog interactions. */
+/* PM Designer Boutique - public blog interactions. */
 (function () {
   'use strict';
 

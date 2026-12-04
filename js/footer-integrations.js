@@ -1,5 +1,5 @@
 // ============================================
-// FOOTER INTEGRATIONS — Retargeting, Analytics
+// FOOTER INTEGRATIONS - Retargeting, Analytics
 // ============================================
 // Paste your codes BELOW this line:
 

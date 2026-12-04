@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — PM Designer Boutique</title>
+  <title>Admin | PM Designer Boutique</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@
 </head>
 <body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNNKVS2X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="admin-header">
-    <h1><span>PM</span> Designer Boutique — Admin</h1>
+    <h1><span>PM</span> Designer Boutique Admin</h1>
     <span class="status" id="statusBadge">Not Connected</span>
     <button class="btn btn-secondary btn-sm" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
   </header>
@@ -261,7 +261,7 @@
 
       <div class="form-row">
         <div class="form-group">
-          <label>Featured Image (JPG, PNG, WebP — auto-optimised)</label>
+          <label>Featured Image (JPG, PNG, WebP, auto-optimised)</label>
           <input type="file" id="bFeatured" accept="image/jpeg,image/png,image/webp" onchange="previewBlogFeatured(this)">
           <img id="blogFeaturedPreview" class="image-preview hidden" alt="Featured image preview">
           <button type="button" class="btn btn-danger btn-xs" id="removeFeaturedBtn" onclick="removeBlogFeatured()" style="display:none;margin-top:8px">Remove featured image</button>
@@ -304,7 +304,7 @@
       <div class="blog-seo">
         <h4>SEO Settings</h4>
         <div class="form-group"><label>SEO Meta Title</label><input type="text" id="bSeoTitle" placeholder="Overrides the browser title"></div>
-        <div class="form-group"><label>SEO Meta Description</label><textarea id="bSeoDescription" rows="2" placeholder="150–160 characters recommended"></textarea></div>
+        <div class="form-group"><label>SEO Meta Description</label><textarea id="bSeoDescription" rows="2" placeholder="150-160 characters recommended"></textarea></div>
       </div>
 
       <div class="btn-row">
@@ -379,7 +379,7 @@
     var blogSavedRange=null;
     var removedBlogImages=[];
 
-    function log(t,type){var el=document.getElementById('debugEntries');if(!el)return;var d=document.createElement('div');d.className='entry '+(type||'info');d.textContent=new Date().toLocaleTimeString()+' — '+t;el.insertBefore(d,el.firstChild);if(el.children.length>50)el.removeChild(el.lastChild)}
+    function log(t,type){var el=document.getElementById('debugEntries');if(!el)return;var d=document.createElement('div');d.className='entry '+(type||'info');d.textContent=new Date().toLocaleTimeString()+' - '+t;el.insertBefore(d,el.firstChild);if(el.children.length>50)el.removeChild(el.lastChild)}
     function showToast(m,type){var t=document.getElementById('toast');t.textContent=m;t.className='toast '+(type||'')+' show';clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},4000);log(m,type)}
     function uid(p){return p+'-'+Date.now()+'-'+Math.random().toString(36).substr(2,5)}
     function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -644,7 +644,7 @@
       var liveUrl=overrideUrl||('https://pmboutique3.pages.dev/'+collection+'.html?cb='+Date.now());
 
       status.textContent='Deployment usually takes 60-90 seconds after save completes.';
-      msg.textContent='Please wait — do NOT close this page.';
+      msg.textContent='Please wait. Do NOT close this page.';
       document.getElementById('deployViewBtn').href=liveUrl;
 
       var iv=setInterval(function(){
@@ -930,7 +930,7 @@
 
     function defaultBlogAlt(){
       var title=document.getElementById('bTitle').value.trim()||'PM Designer Boutique blog';
-      return title+' — PM Designer Boutique';
+      return title+' | PM Designer Boutique';
     }
 
     function addBlogImages(input){

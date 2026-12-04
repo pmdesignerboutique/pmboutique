@@ -1,4 +1,4 @@
-/* Collection Page — handles BOTH old format (id/image/gallery) and new format (productId/mainImage/designs)
+/* Collection Page - handles BOTH old format (id/image/gallery) and new format (productId/mainImage/designs)
    Flow: Product card → Design modal (6 thumbnails) → Slideshow (5 images, auto-play) */
 (function () {
   'use strict';

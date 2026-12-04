@@ -1,5 +1,5 @@
 // ============================================
-// HEAD INTEGRATIONS — Add GA4, GSC, GTM, etc.
+// HEAD INTEGRATIONS - Add GA4, GSC, GTM, etc.
 // ============================================
 // Paste your codes BELOW this line:
 
