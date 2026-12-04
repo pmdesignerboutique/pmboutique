@@ -12,10 +12,7 @@
           "designId": "d-1784269304598-olhvch",
           "name": "Design 1",
           "images": [
-            "images/products/bridal-lehenga-1784269336853-d0i2.jpg",
-            "images/products/bridal-lehenga-1784269340874-d0i3.jpg",
-            "images/products/bridal-lehenga-1784269344844-d0i4.jpg",
-            "images/products/bridal-lehenga-1785177620926-d0i0.jpg"
+            "images/products/bridal-lehenga-1784269336853-d0i2.jpg"
           ]
         },
         {
@@ -31,20 +28,13 @@
         {
           "designId": "design-1784272021037-nz33a",
           "name": "Design 3",
-          "images": [
-            "images/products/bridal-lehenga-1784272103822-d2i0.jpg",
-            "images/products/bridal-lehenga-1784272108581-d2i1.jpg",
-            "images/products/bridal-lehenga-1784272112859-d2i2.jpg",
-            "images/products/bridal-lehenga-1784272116934-d2i3.jpg",
-            "images/products/bridal-lehenga-1784272120136-d2i4.jpg"
-          ]
+          "images": []
         },
         {
           "designId": "design-1784272021037-q6fdb",
           "name": "Design 4",
           "images": [
             "images/products/bridal-lehenga-1784272752881-d3i0.jpg",
-            "images/products/bridal-lehenga-1784272758368-d3i1.jpg",
             "images/products/bridal-lehenga-1784272762570-d3i2.jpg",
             "images/products/bridal-lehenga-1784272767217-d3i3.jpg"
           ]
@@ -52,21 +42,12 @@
         {
           "designId": "design-1784272021037-i17o9",
           "name": "Design 5",
-          "images": [
-            "images/products/bridal-lehenga-1784273899474-d4i0.jpg",
-            "images/products/bridal-lehenga-1784273904099-d4i1.jpg"
-          ]
+          "images": []
         },
         {
           "designId": "design-1784272021037-1gh3p",
           "name": "Design 6",
-          "images": [
-            "images/products/bridal-lehenga-1784911710725-d5i0.jpg",
-            "images/products/bridal-lehenga-1784911714821-d5i1.jpg",
-            "images/products/bridal-lehenga-1784911719576-d5i2.jpg",
-            "images/products/bridal-lehenga-1784911723678-d5i3.jpg",
-            "images/products/bridal-lehenga-1784911727859-d5i4.jpg"
-          ]
+          "images": []
         }
       ]
     },
