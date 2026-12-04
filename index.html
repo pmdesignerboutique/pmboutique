@@ -68,15 +68,27 @@
     .home-occasion-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
     .home-occasion-grid .landing-service-card{padding:28px 20px}
     .landing-service-card h4{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--charcoal);margin-bottom:10px}
-    .home-cta-inline{margin-top:60px;padding:64px 32px;border-radius:var(--radius-lg)}
-    .home-cta-inline h3{font-family:var(--font-display);font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.15;color:var(--white);margin-bottom:16px}
-    .home-cta-inline h3 em{font-style:italic;color:var(--gold)}
+    .home-why-grid{grid-template-columns:repeat(4,1fr)!important;margin-top:36px}
+    .home-why-grid .landing-service-card{padding:28px 20px}
+    .home-infra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .home-infra-item{position:relative;overflow:hidden;border-radius:var(--radius-md);aspect-ratio:4/3;background:var(--cream)}
+    .home-infra-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+    .home-infra-item:hover img{transform:scale(1.05)}
+    .home-infra-item span{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:var(--white);font-size:14px;font-weight:500}
+    .home-infra-machine{margin-top:60px;padding-top:60px;border-top:1px solid rgba(0,0,0,.08)}
+    .home-final-cta{padding:80px 0}
+    .home-final-cta .section-tag{justify-content:center}
+    .home-final-cta p{max-width:620px}
+    .home-final-cta p strong{color:var(--white);font-weight:600}
     .home-map{margin-top:36px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--cream)}
     .home-map iframe{display:block;width:100%;height:340px;border:0}
     @media(max-width:900px){
       .home-service-detail{margin-top:48px;padding-top:48px}
       .home-service-detail--first{margin-top:0;padding-top:0}
-      .home-cta-inline{padding:52px 28px}
+      .home-why-grid{grid-template-columns:repeat(2,1fr)!important}
+      .home-infra-grid{grid-template-columns:repeat(2,1fr)}
+      .home-infra-machine{margin-top:48px;padding-top:48px}
+      .home-final-cta{padding:64px 0}
       .home-map iframe{height:290px}
       .home-feature,.home-gallery{padding:48px 0}
       .home-feature-grid{grid-template-columns:1fr;gap:32px}
@@ -92,7 +104,10 @@
       .home-gallery-grid{grid-template-columns:1fr}
       .home-feature-actions .btn,.home-location-actions .btn{width:100%}
       .home-subheading{margin-top:44px;font-size:24px}
-      .home-cta-inline{padding:40px 20px}
+      .home-why-grid{grid-template-columns:1fr!important}
+      .home-infra-grid{grid-template-columns:1fr}
+      .home-final-cta{padding:48px 0}
+      .home-final-cta .btn{width:100%}
       .home-map iframe{height:240px}
     }
   </style>
@@ -271,7 +286,7 @@
     </div>
   </header>
 
-    <main>
+      <main>
 
     <!-- 1. Hero -->
     <section class="landing-hero">
@@ -285,15 +300,15 @@
       <div class="landing-hero-content">
         <div class="landing-hero-badge">PM Designer Boutique · PM Palem, Visakhapatnam</div>
         <h1 class="landing-hero-title">Custom Blouse Stitching<br><em>in Visakhapatnam</em></h1>
-        <p class="landing-hero-desc">Designer blouses, Maggam work, Aari embroidery and bridal blouse designs, stitched to your measurements and style. Visit our boutique in PM Palem, Visakhapatnam.</p>
+        <p class="landing-hero-desc">PM Designer Boutique is a custom blouse designer in Visakhapatnam, creating designer blouses, Maggam work, Aari embroidery and bridal blouse designs stitched to your measurements and style. Visit our boutique in PM Palem, Visakhapatnam.</p>
         <div class="landing-hero-actions">
-          <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20am%20looking%20for%20a%20custom%20blouse%20design.%20I%20would%20like%20to%20know%20more%20about%20your%20services.%20Can%20you%20help%20me%3F" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp, chat with PM Designer Boutique">Enquire on WhatsApp</a>
-          <a href="gallery.html" class="btn btn-outline btn-outline-light">Explore Designs</a>
+          <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20would%20like%20to%20book%20an%20appointment%20for%20a%20custom%20blouse%20design.%20Can%20you%20help%20me%3F" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Book Your Appointment on WhatsApp">Book Your Appointment</a>
+          <a href="gallery.html" class="btn btn-outline btn-outline-light">Explore Our Designs</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. About PM Designer Boutique -->
+    <!-- 2. About PM Designer Boutique + Why Choose Us -->
     <section class="landing-intro">
       <div class="container">
         <div class="landing-intro-grid">
@@ -339,10 +354,28 @@
             </div>
           </div>
         </div>
+
+        <div class="home-service-detail home-why">
+          <div class="section-header" style="margin-bottom:36px">
+            <span class="section-tag">Why Choose Us</span>
+            <h3 class="home-subheading" style="margin:0 0 12px">Why Choose <em>PM Designer Boutique?</em></h3>
+            <p class="section-desc" style="margin:0 auto">A local boutique in PM Palem with personal design guidance and finishing you can see and feel.</p>
+          </div>
+          <div class="landing-services-grid home-why-grid">
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-paint-brush"></i></div><h4>Custom Designs</h4><p>Blouse designs planned around your saree and style.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-check-circle"></i></div><h4>Comfortable Fit</h4><p>Measurements and fitting checks for everyday comfort.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-star"></i></div><h4>Design Guidance</h4><p>Help choosing neckline, sleeves and embroidery.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-gem"></i></div><h4>Maggam &amp; Aari Work</h4><p>Traditional embroidery options under one roof.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-award"></i></div><h4>Quality Finishing</h4><p>Attention to seams, lining and neat finishing.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-headset"></i></div><h4>Personal Service</h4><p>Discuss your design directly with our team.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-tags"></i></div><h4>Fabric Guidance</h4><p>Advice on lining, colours and fabric matching.</p></div>
+            <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-clock"></i></div><h4>Easy Enquiry</h4><p>Reach us on WhatsApp, phone or at the boutique.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Our Boutique Services -->
+    <!-- 3. Our Services -->
     <section class="landing-services">
       <div class="container">
         <div class="section-header">
@@ -354,7 +387,7 @@
           <div class="landing-service-card">
             <div class="landing-service-icon"><i class="fas fa-cut"></i></div>
             <h3>Custom Blouse Stitching</h3>
-            <p>Ladies blouse stitching with measurements, neat finishing and a comfortable fit.</p>
+            <p>Ladies custom and designer blouse stitching with measurements, neat finishing and a comfortable fit.</p>
             <a href="contact.html" class="landing-service-link">Enquire <i class="fas fa-arrow-right"></i></a>
           </div>
           <div class="landing-service-card">
@@ -441,92 +474,7 @@
       </div>
     </section>
 
-    <!-- 4. Featured Blouse Designs & Collections -->
-    <section class="landing-collections">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Featured Designs</span>
-          <h2 class="section-title">Our <em>Collections</em></h2>
-          <p class="section-desc">Explore popular bridal, Maggam, Aari and traditional blouse designs, plus our womens, mens and kids collections, all crafted at our Visakhapatnam boutique.</p>
-        </div>
-        <div class="landing-collections-grid">
-          <a href="womens.html" class="landing-col-card">
-            <img src="images/collection-bridal.jpg" alt="Womens bridal blouse collection at PM Designer Boutique Visakhapatnam" loading="lazy">
-            <div class="landing-col-card-overlay">
-              <h3>Womens</h3>
-              <p>Lehengas, sarees, blouses & festive wear</p>
-              <span>View Collection <i class="fas fa-arrow-right"></i></span>
-            </div>
-          </a>
-          <a href="mens.html" class="landing-col-card">
-            <img src="images/mens/mens-sherwani.jpg" alt="Mens sherwani collection at PM Designer Boutique" loading="lazy">
-            <div class="landing-col-card-overlay">
-              <h3>Mens</h3>
-              <p>Sherwanis, kurtas, shirts & suits</p>
-              <span>View Collection <i class="fas fa-arrow-right"></i></span>
-            </div>
-          </a>
-          <a href="kids.html" class="landing-col-card">
-            <img src="images/collection-party.jpg" alt="Kids festive wear collection at PM Designer Boutique" loading="lazy">
-            <div class="landing-col-card-overlay">
-              <h3>Kids</h3>
-              <p>Lehengas, kurtas, frocks & festive wear</p>
-              <span>View Collection <i class="fas fa-arrow-right"></i></span>
-            </div>
-          </a>
-        </div>
-
-        <h3 class="home-subheading">Popular Blouse <em>Designs</em></h3>
-        <div class="home-gallery-grid">
-          <a href="gallery.html" class="home-gallery-item">
-            <img src="images/collection-lehenga.jpg" alt="Lehenga blouse design with embroidery detailing at PM Designer Boutique Visakhapatnam" loading="lazy">
-            <span>Lehenga Blouses</span>
-          </a>
-          <a href="gallery.html" class="home-gallery-item">
-            <img src="images/collection-stitching.jpg" alt="Custom blouse stitching detail by PM Designer Boutique in Visakhapatnam" loading="lazy">
-            <span>Custom Stitching</span>
-          </a>
-          <a href="gallery.html" class="home-gallery-item">
-            <img src="images/gallery-stitching.jpg" alt="Designer blouse stitching and finishing at PM Designer Boutique" loading="lazy">
-            <span>Designer Finishing</span>
-          </a>
-        </div>
-
-        <h3 class="home-subheading">Perfect for <em>Every Occasion</em></h3>
-        <p class="section-desc" style="text-align:center;margin:0 auto 32px">Whether you prefer a design or detailed embroidery we create a blouse that complements your saree beautifully.</p>
-        <div class="landing-services-grid home-occasion-grid">
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-heart"></i></div><h4>Bridal Weddings</h4><p>Stunning bridal blouses with Maggam and Aari work.</p></div>
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-ring"></i></div><h4>Engagements</h4><p>Elegant blouse designs for your special day.</p></div>
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-glass-cheers"></i></div><h4>Receptions</h4><p>Designer blouses that make a statement.</p></div>
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-om"></i></div><h4>Festivals</h4><p>Traditional embroidered blouses for every festival.</p></div>
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-home"></i></div><h4>Family Functions</h4><p>Beautiful outfits for housewarming and celebrations.</p></div>
-          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-glass-martini-alt"></i></div><h4>Party Wear</h4><p>Trendy and fashionable blouse designs.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Why Choose PM Designer Boutique -->
-    <section class="landing-services" style="background:var(--off-white)">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Why Choose Us</span>
-          <h2 class="section-title">Why Choose <em>PM Designer Boutique?</em></h2>
-          <p class="section-desc">A local boutique in PM Palem with personal design guidance and finishing you can see and feel.</p>
-        </div>
-        <div class="landing-services-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-paint-brush"></i></div><h3>Custom Designs</h3><p>Blouse designs planned around your saree and style.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-check-circle"></i></div><h3>Comfortable Fit</h3><p>Measurements and fitting checks for everyday comfort.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-star"></i></div><h3>Design Guidance</h3><p>Help choosing neckline, sleeves and embroidery.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-gem"></i></div><h3>Maggam &amp; Aari Work</h3><p>Traditional embroidery options under one roof.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-award"></i></div><h3>Quality Finishing</h3><p>Attention to seams, lining and neat finishing.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-headset"></i></div><h3>Personal Service</h3><p>Discuss your design directly with our team.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-tags"></i></div><h3>Fabric Guidance</h3><p>Advice on lining, colours and fabric matching.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon"><i class="fas fa-clock"></i></div><h3>Easy Enquiry</h3><p>Reach us on WhatsApp, phone or at the boutique.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Our Specialities & Craftsmanship -->
+    <!-- 4. Our Specialities & Craftsmanship -->
     <section class="landing-services">
       <div class="container">
         <div class="section-header">
@@ -609,31 +557,86 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Embroidery Machine -->
-        <div class="home-service-detail">
-          <div class="embroidery-video-grid">
-            <div class="embroidery-video-content">
-              <span class="section-tag">Craftsmanship in Action</span>
-              <h3 class="home-feature-title">Our <em>Embroidery</em> Machine</h3>
-              <p class="section-desc">Watch our advanced embroidery machine bring intricate designs to life with precision and artistry. Every thread, every stitch, crafted with perfection.</p>
-              <ul class="embroidery-features">
-                <li><i class="fas fa-check"></i> Computerized precision stitching</li>
-                <li><i class="fas fa-check"></i> Multi-color thread work</li>
-                <li><i class="fas fa-check"></i> Intricate pattern detailing</li>
-                <li><i class="fas fa-check"></i> Premium quality output</li>
-              </ul>
-              <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20am%20looking%20for%20a%20custom%20blouse%20design.%20I%20would%20like%20to%20know%20more%20about%20your%20services.%20Can%20you%20help%20me%3F" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Enquire Now on WhatsApp">Enquire Now</a>
+    <!-- 5. Our Collections -->
+    <section class="landing-collections">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Designs</span>
+          <h2 class="section-title">Our <em>Collections</em></h2>
+          <p class="section-desc">Explore popular bridal, Maggam, Aari, traditional and modern blouse designs, plus our latest womens, mens and kids collections, all crafted at our Visakhapatnam boutique.</p>
+        </div>
+        <div class="landing-collections-grid">
+          <a href="womens.html" class="landing-col-card">
+            <img src="images/collection-bridal.jpg" alt="Womens bridal blouse collection at PM Designer Boutique Visakhapatnam" loading="lazy">
+            <div class="landing-col-card-overlay">
+              <h3>Womens</h3>
+              <p>Lehengas, sarees, blouses & festive wear</p>
+              <span>View Collection <i class="fas fa-arrow-right"></i></span>
             </div>
-            <div class="embroidery-video-wrap">
-              <iframe src="https://www.instagram.com/reel/DRj8OMgD8ZJ/embed/" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen loading="lazy" title="Embroidery machine at PM Designer Boutique Visakhapatnam" style="border:0;border-radius:var(--radius-lg);min-height:500px"></iframe>
+          </a>
+          <a href="mens.html" class="landing-col-card">
+            <img src="images/mens/mens-sherwani.jpg" alt="Mens sherwani collection at PM Designer Boutique" loading="lazy">
+            <div class="landing-col-card-overlay">
+              <h3>Mens</h3>
+              <p>Sherwanis, kurtas, shirts & suits</p>
+              <span>View Collection <i class="fas fa-arrow-right"></i></span>
             </div>
-          </div>
+          </a>
+          <a href="kids.html" class="landing-col-card">
+            <img src="images/collection-party.jpg" alt="Kids festive wear collection at PM Designer Boutique" loading="lazy">
+            <div class="landing-col-card-overlay">
+              <h3>Kids</h3>
+              <p>Lehengas, kurtas, frocks & festive wear</p>
+              <span>View Collection <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <h3 class="home-subheading">Popular Blouse <em>Designs</em></h3>
+        <div class="home-gallery-grid">
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/collection-lehenga.jpg" alt="Lehenga blouse design with embroidery detailing at PM Designer Boutique Visakhapatnam" loading="lazy">
+            <span>Lehenga Blouses</span>
+          </a>
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/collection-stitching.jpg" alt="Custom blouse stitching detail by PM Designer Boutique in Visakhapatnam" loading="lazy">
+            <span>Custom Stitching</span>
+          </a>
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/gallery-stitching.jpg" alt="Designer blouse stitching and finishing at PM Designer Boutique" loading="lazy">
+            <span>Designer Finishing</span>
+          </a>
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/gallery-bridal.jpg" alt="Bridal blouse collection with Maggam work at PM Designer Boutique" loading="lazy">
+            <span>Bridal Blouses</span>
+          </a>
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/gallery-saree.jpg" alt="Traditional silk saree blouse design with zari border" loading="lazy">
+            <span>Traditional Blouses</span>
+          </a>
+          <a href="gallery.html" class="home-gallery-item">
+            <img src="images/gallery-party.jpg" alt="Modern designer blouse design for parties and receptions" loading="lazy">
+            <span>Modern Blouse Designs</span>
+          </a>
+        </div>
+
+        <h3 class="home-subheading">Perfect for <em>Every Occasion</em></h3>
+        <p class="section-desc" style="text-align:center;margin:0 auto 32px">Whether you prefer a design or detailed embroidery we create a blouse that complements your saree beautifully.</p>
+        <div class="landing-services-grid home-occasion-grid">
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-heart"></i></div><h4>Bridal Weddings</h4><p>Stunning bridal blouses with Maggam and Aari work.</p></div>
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-ring"></i></div><h4>Engagements</h4><p>Elegant blouse designs for your special day.</p></div>
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-glass-cheers"></i></div><h4>Receptions</h4><p>Designer blouses that make a statement.</p></div>
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-om"></i></div><h4>Festivals</h4><p>Traditional embroidered blouses for every festival.</p></div>
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-home"></i></div><h4>Family Functions</h4><p>Beautiful outfits for housewarming and celebrations.</p></div>
+          <div class="landing-service-card"><div class="landing-service-icon"><i class="fas fa-glass-martini-alt"></i></div><h4>Party Wear</h4><p>Trendy and fashionable blouse designs.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Our Work Process -->
+    <!-- 6. Our Design & Stitching Process -->
     <section class="landing-services" style="background:var(--white)">
       <div class="container">
         <div class="section-header">
@@ -643,7 +646,7 @@
         </div>
         <div class="landing-services-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
           <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">1</div><h3>Share Your Idea</h3><p>Bring a design reference, photo or inspiration, or choose from our patterns.</p></div>
-          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">2</div><h3>Choose Your Design</h3><p>Select the neckline, sleeves, embroidery and finishing details.</p></div>
+          <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">2</div><h3>Choose Your Design</h3><p>Select your fabric, neckline, sleeves, embroidery and finishing details.</p></div>
           <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">3</div><h3>Get the Perfect Fit</h3><p>We take measurements for comfort and style.</p></div>
           <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">4</div><h3>Stitch &amp; Embroider</h3><p>Our team completes the stitching and embroidery work.</p></div>
           <div class="landing-service-card" style="text-align:center"><div class="landing-service-icon" style="margin:0 auto 12px">5</div><h3>Final Quality Check</h3><p>Every blouse is checked before delivery.</p></div>
@@ -651,7 +654,7 @@
       </div>
     </section>
 
-    <!-- 8. Blouse Designs Gallery -->
+    <!-- 7. Our Work Gallery -->
     <section class="home-gallery">
       <div class="container">
         <div class="section-header">
@@ -686,7 +689,52 @@
           </a>
         </div>
         <div style="text-align:center;margin-top:36px">
-          <a href="gallery.html" class="btn btn-primary">View Full Gallery</a>
+          <a href="gallery.html" class="btn btn-primary">View All Designs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Our Boutique & Infrastructure -->
+    <section class="landing-services" style="background:var(--white)">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Inside Our Boutique</span>
+          <h2 class="section-title">Our Boutique &amp; <em>Infrastructure</em></h2>
+          <p class="section-desc">From fabric selection and precise measurements to embroidery and finishing, every step happens at our boutique in PM Palem, Visakhapatnam.</p>
+        </div>
+        <div class="home-infra-grid">
+          <div class="home-infra-item">
+            <img src="images/about-brand.jpg" alt="PM Designer Boutique store in PM Palem, Visakhapatnam" loading="lazy">
+            <span>Our Boutique in PM Palem</span>
+          </div>
+          <div class="home-infra-item">
+            <img src="images/gallery-fabric.jpg" alt="Fabric and design selection at PM Designer Boutique" loading="lazy">
+            <span>Fabric &amp; Design Selection</span>
+          </div>
+          <div class="home-infra-item">
+            <img src="images/gallery-stitching.jpg" alt="Blouse stitching and finishing setup at PM Designer Boutique" loading="lazy">
+            <span>Stitching &amp; Finishing</span>
+          </div>
+        </div>
+
+        <div class="home-infra-machine">
+          <div class="embroidery-video-grid">
+            <div class="embroidery-video-content">
+              <span class="section-tag">Craftsmanship in Action</span>
+              <h3 class="home-feature-title">Our <em>Embroidery</em> Machine</h3>
+              <p class="section-desc">Watch our advanced embroidery machine bring intricate designs to life with precision and artistry. Every thread, every stitch, crafted with perfection.</p>
+              <ul class="embroidery-features">
+                <li><i class="fas fa-check"></i> Computerized precision stitching</li>
+                <li><i class="fas fa-check"></i> Multi-color thread work</li>
+                <li><i class="fas fa-check"></i> Intricate pattern detailing</li>
+                <li><i class="fas fa-check"></i> Premium quality output</li>
+              </ul>
+              <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20am%20looking%20for%20a%20custom%20blouse%20design.%20I%20would%20like%20to%20know%20more%20about%20your%20services.%20Can%20you%20help%20me%3F" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Enquire Now on WhatsApp">Enquire Now</a>
+            </div>
+            <div class="embroidery-video-wrap">
+              <iframe src="https://www.instagram.com/reel/DRj8OMgD8ZJ/embed/" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen loading="lazy" title="Embroidery machine at PM Designer Boutique Visakhapatnam" style="border:0;border-radius:var(--radius-lg);min-height:500px"></iframe>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -777,7 +825,7 @@
       </div>
     </section>
 
-    <!-- 11. Visit Our Boutique / Contact Us -->
+    <!-- 11. Visit Our Boutique -->
     <section class="landing-services" style="background:var(--off-white)">
       <div class="container">
         <div class="section-header">
@@ -814,14 +862,19 @@
         <div class="home-map">
           <iframe src="https://www.google.com/maps?q=PM+Designer+Boutique,+Pothinamallayya+Palem,+Visakhapatnam&output=embed" title="PM Designer Boutique location map, PM Palem, Visakhapatnam" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
+      </div>
+    </section>
 
-        <div class="landing-cta home-cta-inline">
-          <h3>Ready for Custom Blouse Stitching in <em>Visakhapatnam?</em></h3>
-          <p>Share your saree, design reference and occasion with us. We will guide you on the blouse design, fabric and fitting, and create a piece that feels comfortable and looks right for the day.</p>
-          <div class="landing-cta-actions">
-            <a href="tel:+918520910746" class="btn btn-primary">Call: 8520910746</a>
-            <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20am%20looking%20for%20a%20custom%20blouse%20design.%20I%20would%20like%20to%20know%20more%20about%20your%20services.%20Can%20you%20help%20me%3F" class="btn btn-outline btn-outline-light" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Us, chat with PM Designer Boutique">WhatsApp Us</a>
-          </div>
+    <!-- 12. Final Call to Action -->
+    <section class="landing-cta home-final-cta">
+      <div class="container">
+        <span class="section-tag">Book Your Appointment</span>
+        <h2>Let's Create Your <em>Perfect Blouse Design</em></h2>
+        <p><strong>Ready for Custom Blouse Stitching in Visakhapatnam?</strong> Share your saree, design reference and occasion with us. We will guide you on the blouse design, fabric and fitting, and create a piece that feels comfortable and looks right for the day.</p>
+        <div class="landing-cta-actions">
+          <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20would%20like%20to%20book%20an%20appointment%20for%20a%20custom%20blouse%20design.%20Can%20you%20help%20me%3F" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Book Your Appointment on WhatsApp">Book Your Appointment</a>
+          <a href="contact.html" class="btn btn-outline btn-outline-light">Contact Us</a>
+          <a href="https://wa.me/918520910746?text=Hi%20PM%20Designer%20Boutique!%20I%20am%20looking%20for%20a%20custom%20blouse%20design.%20I%20would%20like%20to%20know%20more%20about%20your%20services.%20Can%20you%20help%20me%3F" class="btn btn-outline btn-outline-light" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Us, chat with PM Designer Boutique">WhatsApp Us</a>
         </div>
       </div>
     </section>
