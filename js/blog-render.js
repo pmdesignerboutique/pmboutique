@@ -37,6 +37,21 @@
     return (base || '') + path;
   }
 
+  /* Version blog image URLs so a replaced image or a bad cached response
+     cannot keep serving the old content to a returning visitor. */
+  function versionOf(post) {
+    var value = post && (post.updatedAt || post.publishedAt || post.createdAt);
+    var time = value ? new Date(value).getTime() : 0;
+    return time ? String(time) : '';
+  }
+
+  function cacheBust(path, version) {
+    if (!path || /^(data:|blob:)/i.test(path)) return path;
+    var token = String(version || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 20);
+    if (!token) return path;
+    return path + (path.indexOf('?') === -1 ? '?' : '&') + 'v=' + token;
+  }
+
   function siteLink(base, path) {
     return (base || '') + path;
   }
@@ -281,7 +296,7 @@
   function listingCard(post, base, compact) {
     if (!post || !post.slug) return '';
     var href = siteLink(base, 'blog/' + encodeURIComponent(post.slug) + '/');
-    var image = post.featuredImage ? asset(base, post.featuredImage) : asset(base, 'images/collection-blouse.jpg');
+    var image = post.featuredImage ? cacheBust(asset(base, post.featuredImage), versionOf(post)) : asset(base, 'images/collection-blouse.jpg');
     var alt = post.featuredImageAlt || post.title || 'PM Designer Boutique blog';
     var date = post.publishedAt || post.createdAt;
     return '' +
@@ -368,7 +383,9 @@
       title: 'Blog — PM Designer Boutique',
       description: 'Blouse design inspiration, bridal styling notes and fashion stories from PM Designer Boutique.',
       canonical: SITE + '/blog/',
-      image: asset(base, (list[0] && list[0].featuredImage) || 'images/collection-blouse.jpg'),
+      image: list[0] && list[0].featuredImage
+        ? cacheBust(asset(base, list[0].featuredImage), versionOf(list[0]))
+        : asset(base, 'images/collection-blouse.jpg'),
       jsonLd: jsonLd,
       body: body
     });
@@ -390,11 +407,11 @@
     var published = post.publishedAt || post.createdAt;
     var modified = post.updatedAt || published;
     var content = safeContent(post.content || '');
-    if (base) {
-      content = content.replace(/(<img\b[^>]*\bsrc=")((?:\.\.\/)*images\/blog\/[^"]+)"/gi, function (m, pre, src) {
-        return pre + base + src.replace(/^(\.\.\/)+/, '') + '"';
-      });
-    }
+    var version = versionOf(post);
+    content = content.replace(/(<img\b[^>]*\bsrc=")((?:\.\.\/)*images\/blog\/[^"]+)"/gi, function (m, pre, src) {
+      var resolved = base + src.replace(/^(\.\.\/)+/, '');
+      return pre + cacheBust(resolved, version) + '"';
+    });
     var featured = post.featuredImage || '';
     var featuredAlt = post.featuredImageAlt || post.title;
     var gallery = (post.images || []).filter(function (img) { return img && img.src; });
@@ -407,7 +424,7 @@
         '<p class="blog-eyebrow">Lookbook</p><h2>More from this story</h2>' +
         '<div class="blog-gallery-grid">' +
           gallery.map(function (img) {
-            return '<figure class="blog-gallery-item"><img src="' + attr(asset(base, img.src)) + '" alt="' + attr(img.alt || post.title) + '" loading="lazy">' +
+            return '<figure class="blog-gallery-item"><img src="' + attr(cacheBust(asset(base, img.src), version)) + '" alt="' + attr(img.alt || post.title) + '" loading="lazy">' +
               (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
           }).join('') +
         '</div>' +
@@ -439,7 +456,7 @@
               '</div>' +
             '</div>' +
           '</header>' +
-          (featured ? '<div class="container"><figure class="blog-article-feature"><img src="' + attr(asset(base, featured)) + '" alt="' + attr(featuredAlt) + '" fetchpriority="high"><figcaption>' + esc(post.focusKeyword || post.category || 'PM Designer Boutique') + '</figcaption></figure></div>' : '') +
+          (featured ? '<div class="container"><figure class="blog-article-feature"><img src="' + attr(cacheBust(asset(base, featured), version)) + '" alt="' + attr(featuredAlt) + '" fetchpriority="high"><figcaption>' + esc(post.focusKeyword || post.category || 'PM Designer Boutique') + '</figcaption></figure></div>' : '') +
           '<div class="container">' +
             '<div class="blog-article-layout">' +
               '<div class="blog-article-content">' + content + '</div>' +
@@ -498,7 +515,7 @@
       description: post.seoDescription || post.excerpt || '',
       canonical: canonical,
       ogType: 'article',
-      image: asset(base, featured || (gallery[0] && gallery[0].src) || 'images/collection-blouse.jpg'),
+      image: cacheBust(asset(base, featured || (gallery[0] && gallery[0].src) || 'images/collection-blouse.jpg'), version),
       jsonLd: jsonLd,
       body: body
     });

@@ -9,6 +9,9 @@
 /js/*
   Cache-Control: no-store
 
+/images/blog/*
+  Cache-Control: no-cache
+
 /images/*
   Cache-Control: max-age=3600
 

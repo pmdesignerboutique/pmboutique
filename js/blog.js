@@ -96,6 +96,25 @@
     });
   }
 
+  /* During a deploy the host can briefly return an HTML fallback (200) for a
+     new image URL. The browser caches it and shows a blank image. After the
+     deploy the real file is available, so retry once with a fresh query. */
+  function repairImages() {
+    var selector = '.blog-card-media img, .blog-article-feature img, .blog-article-content img, .blog-gallery-item img';
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (img) {
+      if (img.getAttribute('data-blog-retry') === '1') return;
+      function retry() {
+        if (img.getAttribute('data-blog-retry') === '1') return;
+        img.setAttribute('data-blog-retry', '1');
+        var src = (img.getAttribute('src') || '').split('#')[0].split('?')[0];
+        if (!src) return;
+        img.src = src + '?retry=' + Date.now();
+      }
+      img.addEventListener('error', retry);
+      if (img.complete && img.naturalWidth === 0) retry();
+    });
+  }
+
   /* Fallback: if data changes but pages were not regenerated, listing still renders. */
   function initFallback() {
     var grid = document.getElementById('blogGrid');
@@ -145,6 +164,7 @@
 
         initLoadMore();
         initFilters();
+        repairImages();
       })
       .catch(function () {});
   }
@@ -153,6 +173,7 @@
     initLoadMore();
     initFilters();
     initCopyLinks();
+    repairImages();
     initFallback();
   });
 })();
