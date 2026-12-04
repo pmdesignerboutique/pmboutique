@@ -280,33 +280,6 @@
   margin-bottom: 0;
 }
 
-/* Marquee */
-.landing-marquee {
-  padding: 50px 0;
-  background: var(--charcoal);
-  overflow: hidden;
-}
-.landing-marquee-track {
-  display: flex;
-  gap: 60px;
-  animation: landMarquee 20s linear infinite;
-  width: max-content;
-}
-.landing-marquee-item {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3.5vw, 48px);
-  font-weight: 700;
-  color: rgba(255,255,255,0.08);
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-}
-.landing-marquee-item span { color: var(--gold); font-style: italic; }
-@keyframes landMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 /* Services */
 .landing-services {
   padding: 100px 0;
