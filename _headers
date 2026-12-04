@@ -15,5 +15,8 @@
 /data/*
   Cache-Control: no-store
 
+/blog/*
+  Cache-Control: no-cache
+
 *.html
   Cache-Control: no-cache

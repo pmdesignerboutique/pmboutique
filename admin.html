@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/blog.css">
   <style>
     :root{--gold:#C9A96E;--dark:#1A1A2E;--cream:#FDF8F0;--white:#fff;--gray:#666;--light-gray:#f0ebe3;--red:#c0392b;--green:#27ae60;--radius:10px}
     *{margin:0;padding:0;box-sizing:border-box}
@@ -34,6 +35,7 @@
     .btn-danger{background:var(--red);color:var(--white)}.btn-danger:hover{background:#a93226}
     .btn-secondary{background:var(--light-gray);color:var(--dark)}.btn-secondary:hover{background:#e0d8cc}
     .btn-sm{padding:6px 14px;font-size:12px}.btn-xs{padding:4px 10px;font-size:11px}
+    a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
     .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
     .toolbar h2{font-family:'Playfair Display',serif;font-size:24px}
     .filters{display:flex;gap:8px}
@@ -96,7 +98,48 @@
     .upload-progress .bar-wrap{height:8px;background:var(--light-gray);border-radius:4px;overflow:hidden}
     .upload-progress .bar-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .3s;width:0%}
     .upload-progress .msg{font-size:12px;color:var(--gray);margin-top:8px}
-    @media(max-width:768px){.admin-header{padding:16px 20px;flex-direction:column;gap:10px}.toolbar{flex-direction:column;align-items:flex-start}.modal .form-row{grid-template-columns:1fr}.products-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.modal{padding:20px}.deploy-box{padding:24px}.deploy-timer{font-size:36px}}
+    .admin-tabs{display:flex;gap:6px;border-bottom:2px solid var(--light-gray);margin-bottom:24px}
+    .admin-tab{padding:12px 26px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+    .admin-tab:hover{color:var(--dark)}
+    .admin-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+    .blog-admin-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .blog-admin-tools input,.blog-admin-tools select{padding:9px 14px;border:1px solid #ddd;border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;background:var(--white)}
+    .blog-admin-tools input{width:240px}
+    .blog-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .blog-admin-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;transition:transform .2s}
+    .blog-admin-card:hover{transform:translateY(-2px)}
+    .blog-admin-card .thumb{height:160px;background:var(--light-gray);overflow:hidden}
+    .blog-admin-card .thumb img{width:100%;height:100%;object-fit:cover}
+    .blog-admin-card .body{padding:16px;flex:1;display:flex;flex-direction:column}
+    .blog-admin-card h4{font-family:'Playfair Display',serif;font-size:17px;line-height:1.35;margin-bottom:8px}
+    .blog-admin-card .excerpt{font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .blog-admin-card .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+    .blog-admin-card .badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:10px;background:var(--light-gray);color:var(--gray)}
+    .blog-admin-card .badge.published{background:#e8f5e9;color:#2e7d32}.blog-admin-card .badge.draft{background:#fff3e0;color:#e65100}
+    .blog-admin-card .date{font-size:11px;color:var(--gray);margin-top:auto;margin-bottom:12px}
+    .blog-admin-card .actions{display:flex;gap:6px;flex-wrap:wrap}
+    .blog-modal{max-width:980px}
+    .blog-modal .form-row.three{grid-template-columns:1fr 1fr 1fr}
+    .blog-editor-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .blog-editor-toolbar button{padding:6px 12px;border:1px solid #ddd;background:var(--white);border-radius:6px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;color:var(--dark)}
+    .blog-editor-toolbar button:hover{background:var(--light-gray)}
+    .blog-editor-toolbar .sep{width:1px;background:#ddd;margin:0 4px}
+    .blog-editor{min-height:260px;max-height:420px;overflow-y:auto;padding:18px;border:1px solid #ddd;border-radius:8px;font-size:14px;line-height:1.8;background:var(--white)}
+    .blog-editor:empty:before{content:attr(data-placeholder);color:#aaa}
+    .blog-editor h2{font-family:'Playfair Display',serif;font-size:24px;margin:20px 0 10px}.blog-editor h3{font-family:'Playfair Display',serif;font-size:19px;margin:16px 0 8px}
+    .blog-editor img{max-width:100%;height:auto;border-radius:8px;margin:14px 0}
+    .blog-editor ul,.blog-editor ol{padding-left:24px;margin-bottom:16px}
+    .blog-image-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+    .blog-image-item{border:1px solid #e0d8cc;border-radius:8px;padding:8px;background:var(--cream)}
+    .blog-image-item img{width:100%;height:100px;object-fit:cover;border-radius:6px;margin-bottom:8px}
+    .blog-image-item input{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:11px;margin-bottom:6px;font-family:'Inter',sans-serif}
+    .blog-image-item .row{display:flex;gap:6px}
+    .blog-image-item .btn{flex:1}
+    .blog-seo{border-top:2px solid var(--light-gray);padding-top:18px;margin-top:20px}
+    .blog-seo h4{font-family:'Playfair Display',serif;margin-bottom:14px;font-size:17px}
+    .blog-preview-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    .blog-search-empty{grid-column:1/-1;padding:50px;text-align:center;color:var(--gray);background:var(--white);border-radius:var(--radius)}
+    @media(max-width:768px){.admin-header{padding:16px 20px;flex-direction:column;gap:10px}.toolbar{flex-direction:column;align-items:flex-start}.modal .form-row,.blog-modal .form-row.three{grid-template-columns:1fr}.products-grid,.blog-admin-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.modal{padding:20px}.deploy-box{padding:24px}.deploy-timer{font-size:36px}.blog-admin-tools input{width:100%}.admin-tab{padding:10px 14px;font-size:13px}}
   </style>
 </head>
 <body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNNKVS2X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -108,25 +151,53 @@
   <div class="container">
     <div id="setupPanel" class="setup-panel">
       <h2>Admin Login</h2>
-      <p>Enter your admin password to manage products.</p>
+      <p>Enter your admin password to manage products and blog posts.</p>
       <div class="form-group"><label>Password</label><input type="password" id="adminKey" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')connectGitHub()"></div>
       <button class="btn btn-primary" onclick="connectGitHub()">Login</button>
     </div>
     <div id="dashboard" class="hidden">
-      <div class="toolbar">
-        <h2>Products <span id="productCount" style="font-size:16px;color:var(--gray);font-weight:400"></span></h2>
-        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <div class="filters">
-            <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
-            <button class="filter-btn" onclick="filterProducts('womens',this)">Womens</button>
-            <button class="filter-btn" onclick="filterProducts('mens',this)">Mens</button>
-            <button class="filter-btn" onclick="filterProducts('kids',this)">Kids</button>
-          </div>
-          <button class="btn btn-primary" onclick="openAddModal()">+ Add Product</button>
-        </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="tabProducts" onclick="switchAdminTab('products',this)">Products</button>
+        <button class="admin-tab" id="tabBlogs" onclick="switchAdminTab('blogs',this)">Blog Management</button>
       </div>
-      <div class="products-grid" id="productsGrid"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+
+      <div id="productsPanel">
+        <div class="toolbar">
+          <h2>Products <span id="productCount" style="font-size:16px;color:var(--gray);font-weight:400"></span></h2>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div class="filters">
+              <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+              <button class="filter-btn" onclick="filterProducts('womens',this)">Womens</button>
+              <button class="filter-btn" onclick="filterProducts('mens',this)">Mens</button>
+              <button class="filter-btn" onclick="filterProducts('kids',this)">Kids</button>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()">+ Add Product</button>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+
+      <div id="blogsPanel" class="hidden">
+        <div class="toolbar">
+          <h2>Blog Posts <span id="blogCount" style="font-size:16px;color:var(--gray);font-weight:400"></span></h2>
+          <div class="blog-admin-tools">
+            <input type="search" id="blogSearch" placeholder="Search title, category, keyword..." oninput="renderBlogs()">
+            <select id="blogFilterCategory" onchange="renderBlogs()"><option value="">All categories</option></select>
+            <select id="blogFilterStatus" onchange="renderBlogs()">
+              <option value="">All statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <a class="btn btn-secondary" href="blog/index.html" target="_blank" rel="noopener">View Blog</a>
+            <button class="btn btn-secondary" onclick="rebuildBlogFromAdmin(this)">Rebuild Pages</button>
+            <button class="btn btn-primary" onclick="openBlogModal()">+ New Blog</button>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--gray);margin:-8px 0 20px">Published posts are generated as static SEO pages at <strong>/blog/&lt;slug&gt;/</strong>. Drafts are excluded from the public listing and sitemap.</p>
+        <div class="blog-admin-grid" id="blogsGrid"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px">
         <button class="btn btn-secondary btn-sm" onclick="openChangePassword()">Change Password</button>
       </div>
       <div class="debug-log" id="debugLog"><h3>Activity Log</h3><div id="debugEntries"><div class="entry info">Admin loaded.</div></div></div>
@@ -160,6 +231,97 @@
       <div class="btn-row">
         <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
         <button class="btn btn-primary" id="saveBtn" onclick="saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="blogModal">
+    <div class="modal blog-modal">
+      <h3 id="blogModalTitle">New Blog Post</h3>
+      <input type="hidden" id="editBlogId">
+      <div class="form-row">
+        <div class="form-group"><label>Blog Title *</label><input type="text" id="bTitle" placeholder="e.g. Latest Blouse Designs for 2026" oninput="autoBlogSlug()"></div>
+        <div class="form-group"><label>URL Slug *</label><input type="text" id="bSlug" placeholder="latest-blouse-designs" oninput="blogSlugManuallyEdited=true"></div>
+      </div>
+      <div class="form-group"><label>Short Description / Excerpt</label><textarea id="bExcerpt" rows="2" placeholder="A short summary shown on blog cards and search results."></textarea></div>
+      <div class="form-row three">
+        <div class="form-group"><label>Author</label><input type="text" id="bAuthor" value="PM Designer Boutique"></div>
+        <div class="form-group"><label>Category</label>
+          <select id="bCategory">
+            <option value="Blouse Designs">Blouse Designs</option>
+            <option value="Bridal Wear">Bridal Wear</option>
+            <option value="Styling Tips">Styling Tips</option>
+            <option value="Fabric &amp; Craft">Fabric &amp; Craft</option>
+            <option value="Collection News">Collection News</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Focus Keyword</label><input type="text" id="bFocus" placeholder="blouse designs"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Featured Image (JPG, PNG, WebP — auto-optimised)</label>
+          <input type="file" id="bFeatured" accept="image/jpeg,image/png,image/webp" onchange="previewBlogFeatured(this)">
+          <img id="blogFeaturedPreview" class="image-preview hidden" alt="Featured image preview">
+          <button type="button" class="btn btn-danger btn-xs" id="removeFeaturedBtn" onclick="removeBlogFeatured()" style="display:none;margin-top:8px">Remove featured image</button>
+        </div>
+        <div class="form-group">
+          <label>Featured Image Alt Text</label>
+          <input type="text" id="bFeaturedAlt" placeholder="Descriptive alt text for the featured image">
+          <div id="existingBlogFeatured" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="designs-section">
+        <h4>Article Images</h4>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px">Upload multiple images, add alt text, then click “Insert in article” to place them into the content.</p>
+        <input type="file" id="bImages" accept="image/jpeg,image/png,image/webp" multiple onchange="addBlogImages(this)">
+        <div class="blog-image-list" id="blogImageList"></div>
+      </div>
+
+      <div class="designs-section">
+        <h4>Blog Content</h4>
+        <div class="blog-editor-toolbar" id="blogToolbar">
+          <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+          <span class="sep"></span>
+          <button type="button" data-format="p">Paragraph</button>
+          <button type="button" data-format="h2">H2</button>
+          <button type="button" data-format="h3">H3</button>
+          <span class="sep"></span>
+          <button type="button" data-cmd="insertUnorderedList">• Bullets</button>
+          <button type="button" data-cmd="insertOrderedList">1. Numbers</button>
+          <button type="button" data-cmd="formatBlock" data-value="blockquote">Quote</button>
+          <span class="sep"></span>
+          <button type="button" data-action="link">Link</button>
+          <button type="button" data-action="removeFormat">Clear</button>
+        </div>
+        <div class="blog-editor" id="bContent" contenteditable="true" data-placeholder="Write your story here. Use the toolbar to add headings, lists, links and formatting..."></div>
+      </div>
+
+      <div class="blog-seo">
+        <h4>SEO Settings</h4>
+        <div class="form-group"><label>SEO Meta Title</label><input type="text" id="bSeoTitle" placeholder="Overrides the browser title"></div>
+        <div class="form-group"><label>SEO Meta Description</label><textarea id="bSeoDescription" rows="2" placeholder="150–160 characters recommended"></textarea></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="closeBlogModal()">Cancel</button>
+        <button class="btn btn-secondary" id="previewBlogBtn" onclick="previewBlog()">Preview</button>
+        <button class="btn btn-secondary" id="draftBlogBtn" onclick="saveBlog('draft')">Save Draft</button>
+        <button class="btn btn-primary" id="publishBlogBtn" onclick="saveBlog('published')">Save &amp; Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="blogPreviewModal">
+    <div class="modal blog-modal">
+      <h3>Blog Preview</h3>
+      <div id="blogPreviewContent" class="blog-preview"></div>
+      <div class="blog-preview-actions">
+        <button class="btn btn-secondary" onclick="document.getElementById('blogPreviewModal').classList.remove('active')">Close Preview</button>
       </div>
     </div>
   </div>
@@ -199,6 +361,7 @@
     <div class="msg" id="uploadMsg"></div>
   </div>
 
+  <script src="js/blog-render.js"></script>
   <script>
     var WORKER_URL='https://pm-boutique-admin.pmdesignerboutique.workers.dev';
     var GH_REPO_PATH='repos/pmdesignerboutique/pmboutique/contents/';
@@ -207,6 +370,14 @@
     var currentFilter='all';
     var editDesigns=[];
     var oldMainPath='';
+    var blogs=[];
+    var editBlogImages=[];
+    var oldBlogFeatured='';
+    var removedBlogFeatured='';
+    var oldBlogSlug='';
+    var blogSlugManuallyEdited=false;
+    var blogSavedRange=null;
+    var removedBlogImages=[];
 
     function log(t,type){var el=document.getElementById('debugEntries');if(!el)return;var d=document.createElement('div');d.className='entry '+(type||'info');d.textContent=new Date().toLocaleTimeString()+' — '+t;el.insertBefore(d,el.firstChild);if(el.children.length>50)el.removeChild(el.lastChild)}
     function showToast(m,type){var t=document.getElementById('toast');t.textContent=m;t.className='toast '+(type||'')+' show';clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},4000);log(m,type)}
@@ -289,7 +460,7 @@
         var res=await fetch(WORKER_URL+'/api/connect',{headers:{'X-API-Key':ghConfig.apiKey}});
         if(!res.ok){showToast('Wrong password','error');return}
         var d=await res.json();
-        if(d.full_name){localStorage.setItem('pm_admin_config',JSON.stringify(ghConfig));document.getElementById('statusBadge').textContent='Connected: '+d.full_name;document.getElementById('statusBadge').classList.add('connected');document.getElementById('setupPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('logoutBtn').style.display='';showToast('Connected!','success');await loadProducts()}
+        if(d.full_name){localStorage.setItem('pm_admin_config',JSON.stringify(ghConfig));document.getElementById('statusBadge').textContent='Connected: '+d.full_name;document.getElementById('statusBadge').classList.add('connected');document.getElementById('setupPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('logoutBtn').style.display='';showToast('Connected!','success');await loadProducts();await loadBlogs()}
         else if(d.error){showToast(d.error,'error')}
       }catch(e){showToast('Failed: '+e.message,'error')}
     }
@@ -460,7 +631,7 @@
     function formatTime(s){var m=Math.floor(s/60);var sec=s%60;return m+':'+(sec<10?'0':'')+sec}
     function closeDeploy(){document.getElementById('deployOverlay').classList.remove('active')}
 
-    function startDeployCountdown(seconds){
+    function startDeployCountdown(seconds,overrideUrl){
       var remaining=seconds;
       var bar=document.getElementById('deployBar');
       var timer=document.getElementById('deployTimer');
@@ -470,7 +641,7 @@
       var actions=document.getElementById('deployActions');
       var total=seconds;
       var collection=window.location.pathname.indexOf('mens')!==-1?'mens':window.location.pathname.indexOf('kids')!==-1?'kids':'womens';
-      var liveUrl='https://pmboutique3.pages.dev/'+collection+'.html?cb='+Date.now();
+      var liveUrl=overrideUrl||('https://pmboutique3.pages.dev/'+collection+'.html?cb='+Date.now());
 
       status.textContent='Deployment usually takes 60-90 seconds after save completes.';
       msg.textContent='Please wait — do NOT close this page.';
@@ -587,6 +758,593 @@
         showToast('Deleted!','success');await loadProducts();
       }catch(e){showToast('Error: '+e.message,'error')}
     }
+
+    /* ================= Blog Management ================= */
+    function switchAdminTab(tab,btn){
+      document.getElementById('productsPanel').classList.toggle('hidden',tab!=='products');
+      document.getElementById('blogsPanel').classList.toggle('hidden',tab!=='blogs');
+      var tabs=document.querySelectorAll('.admin-tab');
+      for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+      if(btn)btn.classList.add('active');
+      if(tab==='blogs')renderBlogs();
+    }
+
+    function blogSlugify(value){
+      return String(value||'').toLowerCase().trim()
+        .replace(/[^a-z0-9]+/g,'-')
+        .replace(/^-+|-+$/g,'')
+        .substring(0,80);
+    }
+    function autoBlogSlug(){
+      if(blogSlugManuallyEdited)return;
+      document.getElementById('bSlug').value=blogSlugify(document.getElementById('bTitle').value);
+    }
+
+    async function loadBlogs(){
+      log('Loading data/blogs.json...');
+      try{
+        var f=await ghAPI('GET',GH_REPO_PATH+'data/blogs.json');
+        var decoded=decodeURIComponent(escape(atob(f.content)));
+        var data=JSON.parse(decoded);
+        blogs=Array.isArray(data.blogs)?data.blogs:[];
+        renderBlogs();
+      }catch(e){
+        if(String(e.message).indexOf('404')!==-1){blogs=[];renderBlogs()}
+        else{showToast('Blog load failed: '+e.message,'error');blogs=[];renderBlogs()}
+      }
+    }
+
+    function refreshBlogCategoryFilter(){
+      var sel=document.getElementById('blogFilterCategory');
+      if(!sel)return;
+      var current=sel.value;
+      var cats=[];
+      for(var i=0;i<blogs.length;i++){
+        var c=blogs[i].category||'General';
+        if(cats.indexOf(c)===-1)cats.push(c);
+      }
+      cats.sort();
+      var html='<option value="">All categories</option>';
+      for(var j=0;j<cats.length;j++)html+='<option value="'+esc(cats[j])+'">'+esc(cats[j])+'</option>';
+      sel.innerHTML=html;
+      if(cats.indexOf(current)!==-1)sel.value=current;
+    }
+
+    function renderBlogs(){
+      refreshBlogCategoryFilter();
+      var grid=document.getElementById('blogsGrid');
+      if(!grid)return;
+      var q=(document.getElementById('blogSearch').value||'').toLowerCase().trim();
+      var cat=document.getElementById('blogFilterCategory').value;
+      var status=document.getElementById('blogFilterStatus').value;
+      var list=blogs.slice().filter(function(b){
+        var hay=((b.title||'')+' '+(b.category||'')+' '+(b.focusKeyword||'')+' '+(b.excerpt||'')).toLowerCase();
+        if(q&&hay.indexOf(q)===-1)return false;
+        if(cat&&(b.category||'General')!==cat)return false;
+        if(status&&(b.status||'draft')!==status)return false;
+        return true;
+      });
+      list.sort(function(a,b){return new Date(b.updatedAt||b.createdAt||0)-new Date(a.updatedAt||a.createdAt||0)});
+      document.getElementById('blogCount').textContent='('+list.length+')';
+      if(!list.length){
+        grid.innerHTML='<div class="blog-search-empty">No blog posts match this view. Click <strong>+ New Blog</strong> to create one.</div>';
+        return;
+      }
+      grid.innerHTML=list.map(function(b){
+        var slug=b.slug||'';
+        var st=(b.status==='published')?'published':'draft';
+        var img=b.featuredImage||'images/collection-blouse.jpg';
+        var date=b.updatedAt||b.createdAt||b.publishedAt||'';
+        return '<div class="blog-admin-card">'+
+          '<div class="thumb"><img src="'+esc(img)+'" alt="'+esc(b.title||'')+'" onerror="this.style.display=\'none\'"></div>'+
+          '<div class="body">'+
+            '<div class="badges"><span class="badge '+st+'">'+st+'</span><span class="badge">'+esc(b.category||'General')+'</span></div>'+
+            '<h4>'+esc(b.title||'Untitled')+'</h4>'+
+            '<p class="excerpt">'+esc(b.excerpt||'')+'</p>'+
+            '<div class="date">'+esc(date?new Date(date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'')+'</div>'+
+            '<div class="actions">'+
+              '<button class="btn btn-secondary btn-xs" onclick="openBlogModal(\''+esc(slug)+'\')">Edit</button>'+
+              '<button class="btn btn-secondary btn-xs" onclick="adminPreviewBlog(\''+esc(slug)+'\')">Preview</button>'+
+              (st==='published'
+                ? '<button class="btn btn-secondary btn-xs" onclick="publishBlog(\''+esc(slug)+'\',false)">Unpublish</button>'
+                : '<button class="btn btn-primary btn-xs" onclick="publishBlog(\''+esc(slug)+'\',true)">Publish</button>')+
+              '<button class="btn btn-danger btn-xs" onclick="deleteBlog(\''+esc(slug)+'\')">Delete</button>'+
+            '</div>'+
+          '</div></div>';
+      }).join('');
+    }
+
+    function setBlogCategory(value){
+      var sel=document.getElementById('bCategory');
+      var found=false;
+      for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===value){found=true;break}}
+      if(!found&&value){var o=document.createElement('option');o.value=value;o.textContent=value;sel.appendChild(o)}
+      sel.value=value||'General';
+    }
+
+    function openBlogModal(slug){
+      var b=slug?blogs.find(function(x){return x.slug===slug}):null;
+      document.getElementById('blogModalTitle').textContent=b?'Edit Blog Post':'New Blog Post';
+      document.getElementById('editBlogId').value=b?(b.id||b.slug):'';
+      document.getElementById('bTitle').value=b?(b.title||''):'';
+      document.getElementById('bSlug').value=b?(b.slug||''):'';
+      document.getElementById('bExcerpt').value=b?(b.excerpt||''):'';
+      document.getElementById('bAuthor').value=b?(b.author||'PM Designer Boutique'):'PM Designer Boutique';
+      setBlogCategory(b?(b.category||'General'):'Blouse Designs');
+      document.getElementById('bFocus').value=b?(b.focusKeyword||''):'';
+      document.getElementById('bSeoTitle').value=b?(b.seoTitle||''):'';
+      document.getElementById('bSeoDescription').value=b?(b.seoDescription||''):'';
+      document.getElementById('bFeatured').value='';
+      document.getElementById('bImages').value='';
+      document.getElementById('blogFeaturedPreview').classList.add('hidden');
+      document.getElementById('blogFeaturedPreview').removeAttribute('src');
+      document.getElementById('bFeaturedAlt').value=b?(b.featuredImageAlt||''):'';
+      document.getElementById('bContent').innerHTML=b?PMBlogRender.sanitizeHtml(b.content||''):'';
+      oldBlogFeatured=b?(b.featuredImage||''):'';
+      removedBlogFeatured='';
+      oldBlogSlug=b?(b.slug||''):'';
+      blogSlugManuallyEdited=!!b;
+      editBlogImages=(b&&Array.isArray(b.images)?b.images:[]).map(function(img){
+        return {key:uid('bi'),src:img.src||'',alt:img.alt||'',caption:img.caption||'',file:null};
+      });
+      removedBlogImages=[];
+      var existing=document.getElementById('existingBlogFeatured');
+      if(oldBlogFeatured){
+        existing.innerHTML='<div class="existing-main"><div class="thumb"><img src="'+esc(oldBlogFeatured)+'" alt="" onerror="this.parentElement.style.display=\'none\'"><span class="lbl">Current Featured</span></div></div>';
+        document.getElementById('removeFeaturedBtn').style.display='';
+      }else{
+        existing.innerHTML='';
+        document.getElementById('removeFeaturedBtn').style.display='none';
+      }
+      renderBlogImages();
+      document.getElementById('blogModal').classList.add('active');
+    }
+
+    function closeBlogModal(){
+      document.getElementById('blogModal').classList.remove('active');
+      document.getElementById('bContent').innerHTML='';
+      editBlogImages=[];
+      removedBlogImages=[];
+      removedBlogFeatured='';
+    }
+
+    function previewBlogFeatured(input){
+      if(input.files&&input.files[0]){
+        var p=document.getElementById('blogFeaturedPreview');
+        p.src=URL.createObjectURL(input.files[0]);
+        p.classList.remove('hidden');
+        document.getElementById('removeFeaturedBtn').style.display='';
+      }
+    }
+
+    function removeBlogFeatured(){
+      if(oldBlogFeatured)removedBlogFeatured=oldBlogFeatured;
+      oldBlogFeatured='';
+      document.getElementById('bFeatured').value='';
+      var p=document.getElementById('blogFeaturedPreview');
+      p.classList.add('hidden');
+      p.removeAttribute('src');
+      document.getElementById('existingBlogFeatured').innerHTML='';
+      document.getElementById('removeFeaturedBtn').style.display='none';
+    }
+
+    function defaultBlogAlt(){
+      var title=document.getElementById('bTitle').value.trim()||'PM Designer Boutique blog';
+      return title+' — PM Designer Boutique';
+    }
+
+    function addBlogImages(input){
+      var files=Array.prototype.slice.call(input.files||[]);
+      if(!files.length)return;
+      var allowed=/^image\/(jpeg|png|webp)$/i;
+      for(var i=0;i<files.length;i++){
+        if(!allowed.test(files[i].type)){
+          showToast('Only JPG, PNG and WebP images are allowed','error');
+          continue;
+        }
+        if(files[i].size>20*1024*1024){
+          showToast(files[i].name+' is larger than 20MB','error');
+          continue;
+        }
+        if(editBlogImages.length>=20){
+          showToast('Maximum 20 article images','error');
+          break;
+        }
+        editBlogImages.push({key:uid('bi'),src:'',alt:defaultBlogAlt(),caption:'',file:files[i]});
+      }
+      input.value='';
+      renderBlogImages();
+    }
+
+    function renderBlogImages(){
+      var list=document.getElementById('blogImageList');
+      if(!list)return;
+      if(!editBlogImages.length){
+        list.innerHTML='<p style="font-size:12px;color:var(--gray);grid-column:1/-1">No article images yet.</p>';
+        return;
+      }
+      list.innerHTML=editBlogImages.map(function(img,i){
+        var src=img.src||(img.file?URL.createObjectURL(img.file):'');
+        return '<div class="blog-image-item">'+
+          '<img src="'+esc(src)+'" alt="'+esc(img.alt||'')+'" onerror="this.style.display=\'none\'">'+
+          '<input type="text" value="'+esc(img.alt||'')+'" placeholder="Alt text" oninput="updateBlogImageAlt('+i+',this.value)">'+
+          '<input type="text" value="'+esc(img.caption||'')+'" placeholder="Caption (optional)" oninput="updateBlogImageCaption('+i+',this.value)">'+
+          '<div class="row">'+
+            '<button type="button" class="btn btn-secondary btn-xs" onclick="insertBlogImageInContent('+i+')">Insert in article</button>'+
+            '<label class="btn btn-secondary btn-xs" style="display:inline-flex;align-items:center;justify-content:center;text-align:center">Replace<input type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="replaceBlogImage('+i+',this)"></label>'+
+            '<button type="button" class="btn btn-danger btn-xs" onclick="removeBlogImage('+i+')">Remove</button>'+
+          '</div></div>';
+      }).join('');
+    }
+
+    function updateBlogImageAlt(i,value){if(editBlogImages[i])editBlogImages[i].alt=value}
+    function updateBlogImageCaption(i,value){if(editBlogImages[i])editBlogImages[i].caption=value}
+
+    function removeBlogImage(i){
+      var img=editBlogImages[i];
+      if(!img)return;
+      if(img.src)removedBlogImages.push(img.src);
+      editBlogImages.splice(i,1);
+      renderBlogImages();
+    }
+
+    function replaceBlogImage(i,input){
+      var img=editBlogImages[i];
+      var file=input.files&&input.files[0];
+      if(!img||!file)return;
+      if(!/^image\/(jpeg|png|webp)$/i.test(file.type)){
+        showToast('Only JPG, PNG and WebP images are allowed','error');
+        input.value='';return;
+      }
+      if(file.size>20*1024*1024){
+        showToast('Image is larger than 20MB','error');
+        input.value='';return;
+      }
+      var oldSrc=img.src;
+      if(oldSrc)removedBlogImages.push(oldSrc);
+      img.file=file;
+      img.src='';
+      if(!img.alt||img.alt===defaultBlogAlt())img.alt=defaultBlogAlt();
+      if(oldSrc){
+        var blob=URL.createObjectURL(file);
+        var editor=document.getElementById('bContent');
+        editor.innerHTML=editor.innerHTML.replace(/<img\b[^>]*>/gi,function(tag){
+          var m=tag.match(/src="([^"]*)"/i);
+          if(!m)return tag;
+          var clean=m[1].replace(/^(\.\.\/)+/,'');
+          if(clean!==oldSrc.replace(/^(\.\.\/)+/,''))return tag;
+          return '<img data-blog-image-key="'+esc(img.key||('bi-'+i))+'" src="'+esc(blob)+'" alt="'+esc(img.alt||'')+'">';
+        });
+      }
+      input.value='';
+      renderBlogImages();
+      showToast('Image replaced. Insert it into the article if needed.','success');
+    }
+
+    function saveBlogRange(){
+      var editor=document.getElementById('bContent');
+      var sel=window.getSelection();
+      if(sel&&sel.rangeCount&&editor.contains(sel.getRangeAt(0).commonAncestorContainer)){
+        blogSavedRange=sel.getRangeAt(0).cloneRange();
+      }
+    }
+
+    function insertBlogHtmlAtCursor(html){
+      var editor=document.getElementById('bContent');
+      editor.focus();
+      var sel=window.getSelection();
+      if(blogSavedRange&&editor.contains(blogSavedRange.commonAncestorContainer)){
+        sel.removeAllRanges();
+        sel.addRange(blogSavedRange);
+      }else{
+        var range=document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      document.execCommand('insertHTML',false,html);
+      saveBlogRange();
+    }
+
+    function insertBlogImageInContent(i){
+      var img=editBlogImages[i];
+      if(!img)return;
+      var src=img.src||(img.file?URL.createObjectURL(img.file):'');
+      if(!src){showToast('Image is not ready yet','error');return}
+      var html;
+      if(img.src){
+        html='<img src="'+esc(img.src)+'" alt="'+esc(img.alt||'')+'" loading="lazy">';
+      }else{
+        html='<img data-blog-image-key="'+esc(img.key||('bi-'+i))+'" src="'+esc(src)+'" alt="'+esc(img.alt||'')+'">';
+      }
+      insertBlogHtmlAtCursor(html);
+      showToast('Image inserted into the article','success');
+    }
+
+    function execBlogCommand(cmd,value){
+      document.getElementById('bContent').focus();
+      try{document.execCommand(cmd,false,value||null)}catch(e){}
+      saveBlogRange();
+    }
+
+    function initBlogEditor(){
+      var editor=document.getElementById('bContent');
+      var toolbar=document.getElementById('blogToolbar');
+      if(!editor||!toolbar)return;
+      ['mouseup','keyup','input','focus'].forEach(function(ev){editor.addEventListener(ev,saveBlogRange)});
+      toolbar.addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
+      toolbar.addEventListener('click',function(e){
+        var btn=e.target.closest('button');
+        if(!btn)return;
+        if(btn.getAttribute('data-format')){
+          execBlogCommand('formatBlock',btn.getAttribute('data-format'));
+          return;
+        }
+        if(btn.getAttribute('data-cmd')){
+          execBlogCommand(btn.getAttribute('data-cmd'),btn.getAttribute('data-value'));
+          return;
+        }
+        var action=btn.getAttribute('data-action');
+        if(action==='link'){
+          var url=prompt('Enter link URL (https://... or mailto:...)');
+          if(!url)return;
+          if(!/^(https?:\/\/|mailto:)/i.test(url)){showToast('Only http(s) and mailto links are allowed','error');return}
+          execBlogCommand('createLink',url);
+        }else if(action==='removeFormat'){
+          execBlogCommand('removeFormat');
+        }
+      });
+    }
+
+    function replaceImagePlaceholders(html,forPreview){
+      return html.replace(/<img\b[^>]*data-blog-image-key="([^"]+)"[^>]*>/gi,function(m,key){
+        var img=null;
+        for(var k=0;k<editBlogImages.length;k++){
+          if((editBlogImages[k].key||('bi-'+k))===key){img=editBlogImages[k];break}
+        }
+        if(!img)return '';
+        var src=img.src||(forPreview&&img.file?URL.createObjectURL(img.file):'');
+        if(!src)return '';
+        return '<img src="'+esc(src)+'" alt="'+esc(img.alt||'')+'" loading="lazy">';
+      });
+    }
+
+    function pruneRemovedBlogImages(html){
+      if(!removedBlogImages.length)return html;
+      return html.replace(/<img\b[^>]*src="([^"]*)"[^>]*>/gi,function(m,src){
+        var clean=src.replace(/^(\.\.\/)+/,'');
+        for(var i=0;i<removedBlogImages.length;i++){
+          if(removedBlogImages[i]===src||removedBlogImages[i].replace(/^(\.\.\/)+/,'')===clean)return '';
+        }
+        return m;
+      });
+    }
+
+    function collectBlogForm(status,forPreview){
+      var editId=document.getElementById('editBlogId').value;
+      var old=editId?blogs.find(function(x){return (x.id||x.slug)===editId}):null;
+      var now=new Date().toISOString();
+      var title=document.getElementById('bTitle').value.trim();
+      var slug=blogSlugify(document.getElementById('bSlug').value)||blogSlugify(title);
+      var contentHtml=replaceImagePlaceholders(document.getElementById('bContent').innerHTML,forPreview);
+      contentHtml=pruneRemovedBlogImages(contentHtml);
+      contentHtml=PMBlogRender.sanitizeHtml(contentHtml);
+      var images=editBlogImages.map(function(img){
+        return {src:forPreview?(img.src||(img.file?URL.createObjectURL(img.file):'')):img.src,alt:img.alt||'',caption:img.caption||''};
+      }).filter(function(img){return img.src});
+      var featured=oldBlogFeatured;
+      var featuredFile=document.getElementById('bFeatured').files&&document.getElementById('bFeatured').files[0];
+      if(forPreview&&featuredFile)featured=URL.createObjectURL(featuredFile);
+      var publishedAt=old?old.publishedAt||null:null;
+      if(status==='published'&&!publishedAt)publishedAt=now;
+      return {
+        id:editId||('blog-'+Date.now()+'-'+Math.random().toString(36).substr(2,5)),
+        title:title,
+        slug:slug,
+        excerpt:document.getElementById('bExcerpt').value.trim(),
+        featuredImage:featured,
+        featuredImageAlt:document.getElementById('bFeaturedAlt').value.trim()||title,
+        content:contentHtml,
+        author:document.getElementById('bAuthor').value.trim()||'PM Designer Boutique',
+        category:document.getElementById('bCategory').value||'General',
+        seoTitle:document.getElementById('bSeoTitle').value.trim(),
+        seoDescription:document.getElementById('bSeoDescription').value.trim(),
+        focusKeyword:document.getElementById('bFocus').value.trim(),
+        status:status==='published'?'published':'draft',
+        createdAt:old?old.createdAt||now:now,
+        updatedAt:now,
+        publishedAt:publishedAt,
+        images:images
+      };
+    }
+
+    function showBlogPreviewFor(post,all){
+      var html=PMBlogRender.buildBlogArticleHtml(post,all||blogs,{base:''});
+      var match=html.match(/<main class="blog-site">([\s\S]*?)<\/main>/);
+      document.getElementById('blogPreviewContent').innerHTML=match?match[1]:html;
+      document.getElementById('blogPreviewModal').classList.add('active');
+    }
+
+    function previewBlog(){
+      var title=document.getElementById('bTitle').value.trim();
+      if(!title){showToast('Add a blog title first','error');return}
+      var post=collectBlogForm('draft',true);
+      showBlogPreviewFor(post,blogs.concat([post]));
+    }
+
+    function adminPreviewBlog(slug){
+      var b=blogs.find(function(x){return x.slug===slug});
+      if(b)showBlogPreviewFor(b,blogs);
+    }
+
+    function blogImgPath(slug,kind,index){
+      var ts=Date.now();
+      var base='images/blog/'+slug+'-'+ts+'-'+kind+(index==null?'':'-'+index);
+      return {jpg:base+'.jpg',webp:base+'.webp'};
+    }
+
+    function deleteBlogImageFiles(path){
+      if(!path)return Promise.resolve();
+      var jobs=[deleteFile(path,'Admin: Cleanup blog image').catch(function(){})];
+      if(/\.jpg$/i.test(path))jobs.push(deleteFile(path.replace(/\.jpg$/i,'.webp'),'Admin: Cleanup blog webp').catch(function(){}));
+      return Promise.all(jobs);
+    }
+
+    async function saveBlog(status){
+      var title=document.getElementById('bTitle').value.trim();
+      var slug=blogSlugify(document.getElementById('bSlug').value)||blogSlugify(title);
+      var editId=document.getElementById('editBlogId').value;
+      if(!title){showToast('Blog title is required','error');return}
+      if(!slug){showToast('URL slug is required','error');return}
+      if(status==='published'&&!document.getElementById('bContent').innerHTML.replace(/<[^>]*>/g,'').trim()){
+        showToast('Add some blog content before publishing','error');return;
+      }
+      var duplicate=blogs.some(function(b){return b.slug===slug&&(b.id||b.slug)!==editId});
+      if(duplicate){showToast('That slug is already used by another blog','error');return}
+
+      var publishBtn=document.getElementById('publishBlogBtn');
+      var draftBtn=document.getElementById('draftBlogBtn');
+      var previewBtn=document.getElementById('previewBlogBtn');
+      publishBtn.disabled=true;draftBtn.disabled=true;previewBtn.disabled=true;
+      var totalFiles=1;
+      var featuredFile=document.getElementById('bFeatured').files&&document.getElementById('bFeatured').files[0];
+      if(featuredFile)totalFiles+=2;
+      for(var i=0;i<editBlogImages.length;i++){if(editBlogImages[i].file)totalFiles+=2}
+      totalFiles+=2;
+      showDeployOverlay(Math.max(90,totalFiles*5));
+      try{
+        var previousFeatured=removedBlogFeatured||oldBlogFeatured;
+        var featured=oldBlogFeatured;
+        if(featuredFile){
+          showUploadProgress('Uploading featured image...','Resizing and saving to GitHub...',0);
+          var rs=await resizeFile(featuredFile,1400,1400);
+          if(!rs||!rs.jpg)throw new Error('Featured image resize failed');
+          var fp=blogImgPath(slug,'featured',null);
+          var fb=await toB64(rs.jpg);if(!fb)throw new Error('Featured image conversion failed');
+          await commitBin(fp.jpg,fb,'Admin: Upload blog featured image');
+          featured=fp.jpg;
+          if(rs.webp){var fw=await toB64(rs.webp);if(fw)await commitBin(fp.webp,fw,'Admin: Upload blog featured webp')}
+        }
+
+        for(var j=0;j<editBlogImages.length;j++){
+          var img=editBlogImages[j];
+          if(!img.file)continue;
+          showUploadProgress('Uploading article image '+(j+1)+'...','Optimising and saving to GitHub...',Math.round((j+1)/Math.max(1,editBlogImages.length)*70));
+          var irs=await resizeFile(img.file,1200,1200);
+          if(!irs||!irs.jpg){log('Blog image resize failed','fail');continue}
+          var ip=blogImgPath(slug,'inline',j+1);
+          var ib=await toB64(irs.jpg);if(!ib)continue;
+          await commitBin(ip.jpg,ib,'Admin: Upload blog article image '+(j+1));
+          img.src=ip.jpg;
+          img.file=null;
+          if(irs.webp){var iw=await toB64(irs.webp);if(iw)await commitBin(ip.webp,iw,'Admin: Upload blog article webp '+(j+1))}
+        }
+
+        oldBlogFeatured=featured;
+        showUploadProgress('Saving blog post...','Updating data/blogs.json...',80);
+        var post=collectBlogForm(status,false);
+        post.featuredImage=featured;
+        post.slug=slug;
+
+        var idx=blogs.findIndex(function(b){return (b.id||b.slug)===editId});
+        if(idx!==-1)blogs[idx]=post;else blogs.push(post);
+        await commitText('data/blogs.json',JSON.stringify({blogs:blogs},null,2),'Admin: '+(editId?'Update':'Create')+' blog "'+title+'"');
+
+        if(previousFeatured&&previousFeatured!==featured)deleteBlogImageFiles(previousFeatured);
+        for(var r=0;r<removedBlogImages.length;r++)deleteBlogImageFiles(removedBlogImages[r]);
+
+        showUploadProgress('Publishing blog pages...','Building listing, article page and sitemap...',88);
+        if(oldBlogSlug&&oldBlogSlug!==slug)await deleteFile('blog/'+oldBlogSlug+'/index.html','Admin: Remove old blog slug').catch(function(){});
+        await rebuildBlogSite(blogs);
+
+        hideUploadProgress();
+        showToast(editId?'Blog updated!':'Blog created!','success');
+        log((editId?'Updated':'Created')+' blog: '+title,'ok');
+        closeBlogModal();
+        await loadBlogs();
+        startDeployCountdown(90,'https://pmdesignerboutique.in/blog/');
+      }catch(e){
+        hideUploadProgress();closeDeploy();
+        showToast('Error: '+e.message,'error');
+        alert('Error: '+e.message);
+        log(e.message,'fail');
+      }
+      publishBtn.disabled=false;draftBtn.disabled=false;previewBtn.disabled=false;
+    }
+
+    async function publishBlog(slug,publish){
+      var b=blogs.find(function(x){return x.slug===slug});
+      if(!b)return;
+      if(publish&&!(b.content||'').replace(/<[^>]*>/g,'').trim()){showToast('Add content before publishing this post','error');return}
+      if(!publish&&!confirm('Unpublish "'+b.title+'"? The public page will be removed.'))return;
+      try{
+        b.status=publish?'published':'draft';
+        b.updatedAt=new Date().toISOString();
+        if(publish&&!b.publishedAt)b.publishedAt=b.updatedAt;
+        await commitText('data/blogs.json',JSON.stringify({blogs:blogs},null,2),'Admin: '+(publish?'Publish':'Unpublish')+' blog "'+b.title+'"');
+        await rebuildBlogSite(blogs);
+        showToast(publish?'Blog published!':'Blog unpublished','success');
+        renderBlogs();
+      }catch(e){showToast('Error: '+e.message,'error')}
+    }
+
+    async function deleteBlog(slug){
+      var b=blogs.find(function(x){return x.slug===slug});
+      if(!b)return;
+      if(!confirm('Delete "'+b.title+'"? This cannot be undone.'))return;
+      try{
+        blogs=blogs.filter(function(x){return x.slug!==slug});
+        await commitText('data/blogs.json',JSON.stringify({blogs:blogs},null,2),'Admin: Delete blog "'+b.title+'"');
+        if(b.featuredImage)deleteBlogImageFiles(b.featuredImage);
+        (b.images||[]).forEach(function(img){if(img&&img.src)deleteBlogImageFiles(img.src)});
+        await deleteFile('blog/'+slug+'/index.html','Admin: Delete blog page').catch(function(){});
+        await rebuildBlogSite(blogs);
+        showToast('Blog deleted','success');
+        renderBlogs();
+      }catch(e){showToast('Error: '+e.message,'error')}
+    }
+
+    async function rebuildBlogFromAdmin(btn){
+      if(!confirm('Rebuild all public blog pages and the sitemap from the saved blog data?'))return;
+      if(btn){btn.disabled=true;btn.textContent='Rebuilding...'}
+      try{
+        await rebuildBlogSite(blogs);
+        showToast('Blog pages rebuilt','success');
+      }catch(e){showToast('Error: '+e.message,'error')}
+      if(btn){btn.disabled=false;btn.textContent='Rebuild Pages'}
+    }
+
+    async function rebuildBlogSite(list){
+      var published=list.filter(function(b){return b.status==='published'&&b.slug});
+      published.sort(function(a,b){return new Date(b.publishedAt||b.createdAt||0)-new Date(a.publishedAt||a.createdAt||0)});
+      await commitText('blog/index.html',PMBlogRender.buildBlogListingHtml(published,{base:'../'}),'Admin: Rebuild blog listing');
+      for(var i=0;i<published.length;i++){
+        var b=published[i];
+        await commitText('blog/'+b.slug+'/index.html',PMBlogRender.buildBlogArticleHtml(b,published,{base:'../../'}),'Admin: Rebuild blog "'+b.title+'"');
+      }
+      var drafts=list.filter(function(b){return b.status!=='published'&&b.slug});
+      for(var j=0;j<drafts.length;j++){
+        await deleteFile('blog/'+drafts[j].slug+'/index.html','Admin: Ensure draft is not public').catch(function(){});
+      }
+      await updateBlogSitemap(published);
+    }
+
+    async function updateBlogSitemap(published){
+      var current='';
+      try{
+        var f=await ghAPI('GET',GH_REPO_PATH+'sitemap.xml');
+        current=decodeURIComponent(escape(atob(f.content)));
+      }catch(e){
+        current='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
+      }
+      var cleaned=current.replace(/\s*<url>\s*<loc>https:\/\/pmdesignerboutique\.in\/blog\/[\s\S]*?<\/loc>[\s\S]*?<\/url>/g,'\n');
+      var entries=PMBlogRender.buildSitemapEntries(published,'  ');
+      var next=cleaned.replace('</urlset>',entries+'</urlset>');
+      await commitText('sitemap.xml',next,'Admin: Update blog sitemap');
+    }
+
+    initBlogEditor();
   </script>
 </body>
 </html>
