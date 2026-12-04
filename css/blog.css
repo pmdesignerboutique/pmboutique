@@ -13,6 +13,29 @@
   padding: 0 var(--gutter, 24px);
 }
 
+/* Article pages use a light hero, so the fixed transparent nav would be
+   white-on-white. Give those pages the scrolled nav appearance at all times. */
+.blog-article-page .nav:not(.scrolled) {
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm, 0 4px 16px rgba(0, 0, 0, .05));
+}
+
+.blog-article-page .nav:not(.scrolled) .nav-link,
+.blog-article-page .nav:not(.scrolled) .logo-text,
+.blog-article-page .nav:not(.scrolled) .nav-link.blog-active {
+  color: var(--gray-700, #555);
+}
+
+.blog-article-page .nav:not(.scrolled) .nav-link:hover {
+  color: var(--gold, #C9A96E);
+}
+
+.blog-article-page .nav:not(.scrolled) .nav-toggle span {
+  background: var(--charcoal, #1A1A1A);
+}
+
 .nav-link.blog-active,
 .nav:not(.scrolled) .nav-link.blog-active {
   color: var(--gold, #C9A96E);

@@ -209,7 +209,7 @@
               '</div>' +
             '</div>' +
             '<div class="footer-col">' +
-              '<h4>Quick Links</h4>' +
+              '<h3>Quick Links</h3>' +
               '<ul>' +
                 '<li><a href="' + attr(siteLink(base, 'index.html')) + '">Home</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'about.html')) + '">About Us</a></li>' +
@@ -219,7 +219,7 @@
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
-              '<h4>Collections</h4>' +
+              '<h3>Collections</h3>' +
               '<ul>' +
                 '<li><a href="' + attr(siteLink(base, 'womens.html')) + '">Womens</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'mens.html')) + '">Mens</a></li>' +
@@ -227,7 +227,7 @@
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
-              '<h4>Services</h4>' +
+              '<h3>Services</h3>' +
               '<ul>' +
                 '<li><a href="' + attr(siteLink(base, 'contact.html')) + '">Blouse Stitching</a></li>' +
                 '<li><a href="' + attr(siteLink(base, 'contact.html')) + '">Maggam Work</a></li>' +
@@ -274,11 +274,11 @@
         '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n' +
         '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media=\'all\'">\n' +
         '<link rel="stylesheet" href="' + attr(asset(base, 'css/styles.min.css?v=14')) + '">\n' +
-        '<link rel="stylesheet" href="' + attr(asset(base, 'css/blog.css?v=2')) + '">\n' +
+        '<link rel="stylesheet" href="' + attr(asset(base, 'css/blog.css?v=3')) + '">\n' +
         '<script src="' + attr(asset(base, 'js/head-integrations.js')) + '" defer></script>\n' +
         jsonLd + '\n' +
       '</head>\n' +
-      '<body>' +
+      '<body' + (o.bodyClass ? ' class="' + attr(o.bodyClass) + '"' : '') + '>' +
         '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNNKVS2X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' +
         siteHeader(base) +
         (o.body || '') +
@@ -517,7 +517,8 @@
       ogType: 'article',
       image: cacheBust(asset(base, featured || (gallery[0] && gallery[0].src) || 'images/collection-blouse.jpg'), version),
       jsonLd: jsonLd,
-      body: body
+      body: body,
+      bodyClass: 'blog-article-page'
     });
   }
 
