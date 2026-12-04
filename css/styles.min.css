@@ -1244,7 +1244,7 @@ body.preloading {
 
 /* Intro Section */
 .landing-intro {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--white);
 }
 .landing-intro-grid {
@@ -1370,7 +1370,7 @@ body.preloading {
 
 /* Services */
 .landing-services {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--cream);
 }
 .landing-services-grid {
@@ -1429,7 +1429,7 @@ body.preloading {
 
 /* Embroidery Video Section */
 .embroidery-video-section {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--white);
 }
 .embroidery-video-grid {
@@ -1566,7 +1566,7 @@ body.preloading {
 
 /* Collections Preview */
 .landing-collections {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--white);
 }
 .landing-collections-grid {
@@ -1621,7 +1621,7 @@ body.preloading {
 
 /* Testimonials */
 .landing-testimonials {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--cream);
 }
 .landing-testi-grid {
@@ -1670,7 +1670,7 @@ body.preloading {
 
 /* CTA */
 .landing-cta {
-  padding: 100px 0;
+  padding: 64px 0;
   background: var(--charcoal);
   text-align: center;
 }
@@ -1697,6 +1697,8 @@ body.preloading {
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .landing-intro, .landing-services, .embroidery-video-section,
+  .landing-collections, .landing-testimonials, .landing-cta { padding: 48px 0; }
   .landing-intro-grid { grid-template-columns: 1fr; gap: 48px; }
   .landing-intro-images { height: 400px; }
   .landing-services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1706,6 +1708,8 @@ body.preloading {
   .landing-testi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
+  .landing-intro, .landing-services, .embroidery-video-section,
+  .landing-collections, .landing-testimonials, .landing-cta { padding: 40px 0; }
   .landing-hero { height: 100vh; }
   .hero-slider { height: 100%; }
   .landing-hero-actions { flex-direction: column; }
@@ -1719,9 +1723,10 @@ body.preloading {
   .landing-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .landing-collections-grid { grid-template-columns: 1fr; }
   .landing-testi-grid { grid-template-columns: 1fr; }
-  .landing-cta { padding: 64px 0; }
 }
 @media (max-width: 480px) {
+  .landing-intro, .landing-services, .embroidery-video-section,
+  .landing-collections, .landing-testimonials, .landing-cta { padding: 32px 0; }
   .landing-hero-content { padding-top:0 }
   .landing-intro-images { height: 260px; }
   .landing-intro-year { width: 72px; height: 72px; }
@@ -1729,7 +1734,6 @@ body.preloading {
   .landing-stats-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .landing-stat-num { font-size: 32px; }
   .landing-stat-item { padding: 20px 12px; }
-  .landing-testimonials { padding: 64px 0; }
   .landing-cta h2 { font-size: 28px; }
 }
 .collections {

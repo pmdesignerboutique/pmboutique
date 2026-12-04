@@ -32,7 +32,7 @@
   <style>.hero-slider{position:relative;width:100%;height:90vh;overflow:hidden}.hero-slide{position:absolute;top:0;left:0;right:0;bottom:0;display:none;overflow:hidden}.hero-slide.active{display:block;animation:fadeIn .5s ease}.hero-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.landing-hero-content{pointer-events:none}.landing-hero-actions{pointer-events:auto}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@media(max-width:768px){.landing-hero{height:100vh}.hero-slider{height:100%}}</style>
   <style>
     /* Homepage SEO sections */
-    .home-feature{padding:90px 0;background:var(--white)}
+    .home-feature{padding:64px 0;background:var(--white)}
     .home-feature.home-feature-alt{background:var(--cream)}
     .home-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
     .home-feature-grid.reverse .home-feature-media{order:2}
@@ -45,7 +45,7 @@
     .home-feature-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;color:var(--charcoal)}
     .home-feature-list i{color:var(--gold);margin-top:4px}
     .home-feature-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .home-gallery{padding:100px 0;background:var(--off-white)}
+    .home-gallery{padding:64px 0;background:var(--off-white)}
     .home-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
     .home-gallery-item{position:relative;display:block;overflow:hidden;border-radius:var(--radius-md);aspect-ratio:4/5;background:var(--cream)}
     .home-gallery-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -59,13 +59,17 @@
     .home-location-card a{color:var(--charcoal);font-weight:500}
     .home-location-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
     @media(max-width:900px){
+      .home-feature,.home-gallery{padding:48px 0}
       .home-feature-grid{grid-template-columns:1fr;gap:32px}
       .home-feature-grid.reverse .home-feature-media{order:0}
       .home-gallery-grid{grid-template-columns:repeat(2,1fr)}
       .home-location-grid{grid-template-columns:1fr}
     }
+    @media(max-width:768px){
+      .home-feature,.home-gallery{padding:40px 0}
+    }
     @media(max-width:600px){
-      .home-feature,.home-gallery{padding:64px 0}
+      .home-feature,.home-gallery{padding:32px 0}
       .home-gallery-grid{grid-template-columns:1fr}
       .home-feature-actions .btn,.home-location-actions .btn{width:100%}
     }
