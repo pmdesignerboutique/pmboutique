@@ -31,6 +31,49 @@
   <link rel="stylesheet" href="css/styles.min.css?v=14">
   <style>.hero-slider{position:relative;width:100%;height:90vh;overflow:hidden}.hero-slide{position:absolute;top:0;left:0;right:0;bottom:0;display:none;overflow:hidden}.hero-slide.active{display:block;animation:fadeIn .5s ease}.hero-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.landing-hero-content{pointer-events:none}.landing-hero-actions{pointer-events:auto}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@media(max-width:768px){.landing-hero{height:100vh}.hero-slider{height:100%}}</style>
   <style>
+    /* Keep the hero copy clear of the fixed navigation at every screen size */
+    .landing-hero { --hero-nav-offset: 82px; }
+    .landing-hero-content {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      height: auto;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(var(--hero-nav-offset) + 12px) var(--gutter) 28px;
+      box-sizing: border-box;
+    }
+    .landing-hero-content > :first-child { margin-top: auto; }
+    .landing-hero-content > :last-child { margin-bottom: auto; }
+
+    /* Shorter laptop screens: scale the copy so it still fits below the menu */
+    @media (max-height: 780px) {
+      .landing-hero-badge { margin-bottom: 14px; padding: 6px 16px; font-size: 11px; letter-spacing: 2px; }
+      .landing-hero-title { font-size: clamp(32px, 4.8vw, 52px); line-height: 1.08; margin-bottom: 14px; }
+      .landing-hero-desc { font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+    }
+
+    @media (max-width: 768px) {
+      .landing-hero { --hero-nav-offset: 72px; }
+      .landing-hero-content { padding-bottom: 22px; }
+    }
+    @media (max-width: 430px) {
+      .landing-hero { --hero-nav-offset: 68px; }
+      .landing-hero-badge { margin-bottom: 14px; padding: 6px 14px; font-size: 10px; letter-spacing: 1.5px; }
+      .landing-hero-title { font-size: clamp(30px, 8.4vw, 40px); margin-bottom: 14px; }
+      .landing-hero-desc { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+    }
+
+    /* Very short landscape screens: keep the hero tall enough to hold its copy */
+    @media (max-height: 560px) {
+      .landing-hero { height: auto; }
+      .hero-slider { height: max(90vh, 520px); }
+    }
+  </style>
+  <style>
     /* Homepage SEO sections */
     .home-feature{padding:64px 0;background:var(--white)}
     .home-feature.home-feature-alt{background:var(--cream)}
